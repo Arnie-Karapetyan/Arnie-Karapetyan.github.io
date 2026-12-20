@@ -35,7 +35,7 @@
       flex-direction: column;
     }
 
-    /* Top Navigation — matches the minimal 3-tab feel */
+    /* Top Navigation */
     header {
       padding: 2rem 0 1.25rem;
       border-bottom: 1px solid var(--border-color);
@@ -117,7 +117,6 @@
       margin: 0 0 2rem 0;
     }
 
-    /* Optional profile photo slot */
     .profile-photo {
       width: 240px;
       height: 240px;
@@ -126,20 +125,6 @@
       margin: 0 auto 1.75rem;
       display: block;
       background-color: #f4f4f4;
-    }
-
-    .photo-placeholder {
-      width: 220px;
-      height: 220px;
-      border: 1px dashed #ccc;
-      border-radius: 4px;
-      margin: 0 auto 1.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #888;
-      font-size: 0.9rem;
-      font-style: italic;
     }
 
     .home-bio {
@@ -152,6 +137,29 @@
     .home-links {
       font-size: 0.96rem;
       color: var(--muted-color);
+    }
+
+    /* ==================== ABOUT BIO ==================== */
+    .about-intro {
+      margin-bottom: 2.25rem;
+    }
+
+    .about-intro p {
+      margin: 0 0 0.9rem 0;
+      font-size: 1.02rem;
+    }
+
+    .cv-link-bar {
+      font-size: 0.96rem;
+      color: var(--muted-color);
+      margin-top: 0.5rem;
+    }
+
+    .last-updated {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--muted-color);
+      margin-top: 2rem;
     }
 
     /* ==================== SECTIONS (About / Research) ==================== */
@@ -239,7 +247,7 @@
       margin-top: 0.75rem;
     }
 
-    /* Footer — mirrors the top nav + copyright */
+    /* Footer */
     footer {
       border-top: 1px solid var(--border-color);
       padding: 1.75rem 0 2.5rem;
@@ -287,12 +295,13 @@
       <div id="home" class="tab-panel active">
         <div class="home-hero">
           <h1>Arnie Karapetyan</h1>
-          <p class="subtitle">Economics &middot; CUNY Hunter College &middot; New York, NY</p>
+          <p class="subtitle">
+            Economics &middot;
+            <a href="https://hunter.cuny.edu/artsci/economics/" target="_blank" rel="noopener">CUNY Hunter College</a>
+            &middot; New York, NY
+          </p>
 
-          <!-- To add your own photo: upload a file named profile.jpg to GitHub,
-               remove the photo-placeholder div below, and uncomment the <img> line. -->
           <img src="Headshot_jan_26.jpg" alt="Arnie Karapetyan" class="profile-photo">
-          <!-- <img src="profile.jpg" alt="Arnie Karapetyan" class="profile-photo"> -->
 
           <p class="home-bio">
             B.A./M.A. in Economics (Minor in Mathematics) from CUNY Hunter College.
@@ -301,6 +310,8 @@
           </p>
 
           <p class="home-links">
+            <a href="cv.tex" target="_blank" rel="noopener">CV (LaTeX)</a>
+            <span class="sep">&middot;</span>
             <a href="https://linkedin.com/in/arnie-karapetyan/" target="_blank" rel="noopener">LinkedIn</a>
             <span class="sep">&middot;</span>
             <a href="https://github.com/Arnie-Karapetyan" target="_blank" rel="noopener">GitHub</a>
@@ -310,11 +321,32 @@
 
       <!-- ==================== ABOUT TAB ==================== -->
       <div id="about" class="tab-panel">
+        <div class="about-intro">
+          <p>
+            I am an economics graduate from the
+            <a href="https://hunter.cuny.edu/artsci/economics/" target="_blank" rel="noopener">Department of Economics at CUNY Hunter College</a>
+            (B.A./M.A. in Economics, Minor in Mathematics), with a semester spent studying abroad at Queen Mary University of London.
+            My master's thesis, advised by <a href="https://parthadeb.me/" target="_blank" rel="noopener">Dr. Partha Deb</a>,
+            examines the labor market and migratory consequences of the 1919 U.S. Prohibition on alcohol using linked Census microdata.
+          </p>
+          <p>
+            I am broadly interested in applied microeconometrics, causal inference, and empirical policy evaluation,
+            and I also teach and tutor microeconomics, statistics, and econometrics.
+          </p>
+          <p class="cv-link-bar">
+            Curriculum Vitae: <a href="cv.tex" target="_blank" rel="noopener">View LaTeX source (cv.tex)</a>
+            <!-- Once you upload a compiled cv.pdf, uncomment the line below: -->
+            <!-- <span class="sep">&middot;</span> <a href="cv.pdf" target="_blank" rel="noopener">Download PDF (cv.pdf)</a> -->
+          </p>
+        </div>
+
         <section>
           <h2>Education</h2>
           <div class="entry">
             <div class="entry-row">
-              <span class="entry-title">CUNY Hunter College</span>
+              <span class="entry-title">
+                <a href="https://hunter.cuny.edu/" target="_blank" rel="noopener">CUNY Hunter College</a>
+              </span>
               <span class="entry-right">New York, NY</span>
             </div>
             <div class="entry-row entry-sub">
@@ -323,7 +355,7 @@
             </div>
             <ul>
               <li>Thesis: <em>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</em></li>
-              <li>Thesis advisor: Dr. Partha Deb</li>
+              <li>Thesis advisor: <a href="https://parthadeb.me/" target="_blank" rel="noopener">Dr. Partha Deb</a></li>
               <li>Cumulative GPA: 3.58/4.00</li>
               <li>Selected graduate coursework: Microeconomic Theory, Macroeconomic Theory, Linear Econometric Analysis, Non-Linear Econometric Analysis, Policy and Program Evaluation, Behavioral Economics, Economic Development, Technique of Economic Analysis, Data Analysis and Research Methods, Advanced Probability Theory I</li>
               <li>Mathematics coursework: Calculus I&ndash;III, Introduction to Mathematical Proof Writing, Advanced Probability Theory I</li>
@@ -409,7 +441,7 @@
           <h2>References</h2>
           <div class="references-grid">
             <div class="ref-card">
-              <strong>Partha Deb</strong><br>
+              <strong><a href="https://parthadeb.me/" target="_blank" rel="noopener">Partha Deb</a></strong><br>
               Professor<br>
               CUNY Hunter College
             </div>
@@ -426,6 +458,15 @@
           </div>
           <p class="ref-note">Contact information available upon request.</p>
         </section>
+
+        <section>
+          <h2>Outside of Economics</h2>
+          <p style="margin: 0;">
+            When I'm not working with data or teaching, I enjoy playing classical guitar, archery, and exploring different teas.
+          </p>
+        </section>
+
+        <p class="last-updated">Last updated: December 2026</p>
       </div>
 
       <!-- ==================== RESEARCH TAB ==================== -->
@@ -457,7 +498,9 @@
               <span class="entry-title">Research Assistant, CUNY Hunter College</span>
               <span class="entry-right">Jun. 2024 &ndash; Sep. 2024</span>
             </div>
-            <div class="entry-sub">Supervisor: Dr. Partha Deb &middot; New York, NY</div>
+            <div class="entry-sub">
+              Supervisor: <a href="https://parthadeb.me/" target="_blank" rel="noopener">Dr. Partha Deb</a> &middot; New York, NY
+            </div>
             <ul>
               <li>Researched staggered difference-in-differences estimation methods, including the FLEX estimator.</li>
               <li>Produced a replication dataset and Stata code for Dr. Deb's project.</li>

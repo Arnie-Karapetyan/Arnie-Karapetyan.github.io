@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper, margin=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks, colorlinks=true, urlcolor=blue, linkcolor=blue]{hyperref}
+
+% ---------- Page style ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small Arnie Karapetyan \textperiodcentered\ Curriculum Vitae \textperiodcentered\ \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---------- Section headings ----------
+\titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\vspace{-2pt}\hrule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% ---------- Lists ----------
+\setlist[itemize]{leftmargin=1.5em, itemsep=1pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+
+% ---------- Entry helper ----------
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\par
+  \ifx&#3&\else\textit{#3}\hfill\textit{#4}\par\fi
+  \vspace{1pt}%
+}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+  {\LARGE\bfseries Arnie Karapetyan}\\[6pt]
+  New York, NY \textperiodcentered\
+  \href{mailto:arnie.karapetyan@gmail.com}{arnie.karapetyan@gmail.com}\\[2pt]
+  \href{https://linkedin.com/in/arnie-karapetyan/}{linkedin.com/in/arnie-karapetyan} \textperiodcentered\
+  \href{https://github.com/Arnie-Karapetyan}{github.com/Arnie-Karapetyan}
+\end{center}
+
+% ---------- Education ----------
+\section{Education}
+
+\entry{CUNY Hunter College}{New York, NY}{B.A./M.A.\ in Economics, Minor in Mathematics}{2026}
+\begin{itemize}
+  \item Thesis: \textit{Effects of the End of an Industry: Evidence from the 1919 U.S.\ Prohibition on Alcohol}
+  \item Thesis advisor: Dr.\ Partha Deb
+  \item Cumulative GPA: 3.58/4.00
+  \item Selected graduate coursework: Microeconomic Theory, Macroeconomic Theory, Linear Econometric Analysis, Non-Linear Econometric Analysis, Policy and Program Evaluation, Behavioral Economics, Economic Development, Technique of Economic Analysis, Data Analysis and Research Methods, Advanced Probability Theory I
+  \item Mathematics coursework: Calculus I--III, Introduction to Mathematical Proof Writing, Advanced Probability Theory I
+\end{itemize}
+
+\vspace{5pt}
+\entry{Queen Mary University of London}{London, UK}{Study abroad}{Spring 2023}
+\begin{itemize}
+  \item Coursework: Strategies and Games in Economics, Econometrics, International Trade
+\end{itemize}
+
+% ---------- Research Interests ----------
+\section{Research Interests}
+
+Applied microeconometrics and causal inference; difference-in-differences with staggered treatment timing; economic history; labor and urban economics.
+
+% ---------- Research Experience ----------
+\section{Research Experience}
+
+\entry{Research Assistant, CUNY Hunter College}{Jun.\ 2024 -- Sep.\ 2024}{Supervisor: Dr.\ Partha Deb}{New York, NY}
+\begin{itemize}
+  \item Researched staggered difference-in-differences estimation methods, including the FLEX estimator.
+  \item Produced a replication dataset and Stata code for Dr.\ Deb's project.
+  \item Collaborated with other researchers to explore staggered estimation methods.
+\end{itemize}
+
+% ---------- Working Papers ----------
+\section{Working Papers}
+
+\textbf{Effects of the End of an Industry: Evidence from the 1919 U.S.\ Prohibition on Alcohol} (Thesis, 2026)
+
+\vspace{2pt}
+\textit{Abstract:} Using linked 1910--1940 Census data, I examine how the 1919 U.S.\ Prohibition of alcohol affected the occupational and migratory outcomes of workers in the alcohol industry. Comparing workers in alcohol-related employment in 1910 with similar workers in other industries, I find persistent declines in occupational income, prestige, and migration likelihood.
+\begin{itemize}
+  \item Estimated the effect of Prohibition on the migration of alcohol-industry workers relative to workers in unaffected industries, using linked 1910--1940 U.S.\ Census data extracted from IPUMS and fixed-effects regression in Stata.
+  \item Constructed a binary migration indicator from the census county-of-residence variable.
+  \item Found persistent declines in occupational income, prestige, and migration likelihood, even after Prohibition's repeal.
+  \item Code and data: \href{https://github.com/Arnie-Karapetyan/Effects-of-the-End-of-an-Industry-Evidence-from-the-1919-U.S.-Prohibition-on-Alcohol}{GitHub repository}
+\end{itemize}
+
+% ---------- Research Projects ----------
+\section{Research Projects}
+
+\textbf{Effects of Congestion Pricing on Traffic in London} (Term paper, 2024)
+\begin{itemize}
+  \item Estimated the effect of London's 2003 congestion charge on traffic volume using geo-coded count data, applying generalized linear and finite mixture models to separate effects by vehicle class.
+  \item Found reduced traffic volume for some vehicle categories and little to no effect on others.
+\end{itemize}
+
+\vspace{5pt}
+\textbf{Re-Analysis of Card and Krueger (1994) Minimum Wage Study} (Term paper, 2024)
+\begin{itemize}
+  \item Re-analyzed the study using replication data, applying machine learning, coarsened exact matching, and doubly robust estimation to account for sample heterogeneity.
+  \item Replicated the original difference-in-differences design and found little to no effect on employment.
+\end{itemize}
+
+% ---------- Teaching Experience ----------
+\section{Teaching Experience}
+
+\entry{Teaching Assistant, CUNY Hunter College}{Sep.\ 2023 -- May 2025}{}{}
+\begin{itemize}
+  \item Supported approximately 270 students across four courses: Introductory Microeconomics (Assoc.\ Prof.\ Ingmar Nyman), Behavioral Economics (Assoc.\ Prof.\ Karna Basu), Economic Statistics (Asst.\ Prof.\ Sangita Vyas), and Introductory Econometrics (Assoc.\ Prof.\ Jessica Van Parys).
+  \item Held office hours, explaining statistical and economic concepts and helping students use Stata.
+  \item Graded homework, projects, and exams, and proctored exams.
+\end{itemize}
+
+\vspace{5pt}
+\entry{Private Tutor, Varsity Tutors (remote)}{Sep.\ 2026 -- Present}{}{}
+\begin{itemize}
+  \item Tutor 10+ students in AP Microeconomics, Introductory Microeconomics, and college-level Economics.
+  \item Teach course topics, guiding students through economic reasoning and the underlying mathematics.
+  \item Write practice problems and prepare students for exams.
+  \item Maintain a 5.0-star rating on the platform.
+\end{itemize}
+
+% ---------- Presentations and Awards ----------
+\section{Presentations and Awards}
+
+\begin{itemize}
+  \item CUNY Undergraduate Research Conference, 2026. Poster presentation of thesis; received Outstanding Presentation Award.
+  \item CUNY Undergraduate Research Conference, 2025. Poster presentation of preliminary thesis results.
+  \item Dean's List, CUNY Hunter College: Fall 2021, Spring 2022, Fall 2022, Fall 2023.
+\end{itemize}
+
+% ---------- Other Professional Experience ----------
+\section{Other Professional Experience}
+
+\entry{Operations Intern, Vornado Realty Trust}{Jun.\ 2023 -- Aug.\ 2023}{}{}
+\begin{itemize}
+  \item Reviewed tenant lease agreements to confirm each tenant's required resource allocations.
+  \item Verified allocations by checking lease terms against records in MRI Angus.
+\end{itemize}
+
+% ---------- Skills ----------
+\section{Technical Skills and Languages}
+
+\textbf{Software:} Stata, R, Python, LaTeX, Microsoft Office Suite, Google Workspace\\[2pt]
+\textbf{Methods:} Difference-in-differences, fixed-effects regression, generalized linear models, finite mixture models, coarsened exact matching, doubly robust estimation, machine learning\\[2pt]
+\textbf{Data sources:} IPUMS (U.S.\ Census microdata)\\[2pt]
+\textbf{Languages:} English (native), Russian (fluent), Spanish (intermediate)
+
+% ---------- References ----------
+\section{References}
+
+\begin{minipage}[t]{0.32\textwidth}
+  \textbf{Partha Deb}\\
+  Professor\\
+  CUNY Hunter College
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \textbf{Ingmar Nyman}\\
+  Associate Professor\\
+  CUNY Hunter College
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \textbf{Karna Basu}\\
+  Associate Professor\\
+  CUNY Hunter College
+\end{minipage}
+
+\vspace{6pt}
+\textit{\small Contact information available upon request.}
+
+\end{document}

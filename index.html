@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arnie Karapetyan — Curriculum Vitae</title>
+  <title>Arnie Karapetyan</title>
   <style>
     :root {
       --text-color: #1a1a1a;
-      --muted-color: #444;
+      --muted-color: #555;
       --link-color: #003366;
       --border-color: #222;
+      --light-border: #d8d8d8;
       --bg-color: #ffffff;
     }
 
@@ -21,9 +22,9 @@
       font-family: "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", serif;
       color: var(--text-color);
       background-color: var(--bg-color);
-      line-height: 1.45;
+      line-height: 1.5;
       margin: 0;
-      padding: 2rem 1rem 4rem;
+      padding: 0 1rem 4rem;
     }
 
     .container {
@@ -31,22 +32,56 @@
       margin: 0 auto;
     }
 
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 1.5rem;
+    /* Top Navigation Bar */
+    header.site-header {
+      border-bottom: 1px solid var(--light-border);
+      padding: 1.5rem 0 0.9rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
-    header h1 {
-      font-size: 2rem;
+    .site-title {
+      font-size: 1.6rem;
       font-weight: 700;
-      margin: 0 0 0.4rem 0;
-      letter-spacing: 0.02em;
+      margin: 0;
+      letter-spacing: 0.01em;
     }
 
-    header p {
-      margin: 0.15rem 0;
-      font-size: 0.98rem;
+    .site-title a {
+      color: var(--text-color);
+      text-decoration: none;
+    }
+
+    nav.site-nav {
+      display: flex;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav.site-nav button {
+      background: none;
+      border: none;
+      padding: 0 0 3px 0;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--muted-color);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav.site-nav button:hover {
+      color: var(--text-color);
+    }
+
+    nav.site-nav button.active {
+      color: var(--text-color);
+      font-weight: 600;
+      border-bottom-color: var(--link-color);
     }
 
     a {
@@ -63,16 +98,43 @@
       color: var(--muted-color);
     }
 
-    /* Optional PDF download bar */
-    .top-bar {
-      text-align: right;
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Home Page Layout */
+    .home-intro {
+      margin-bottom: 1.75rem;
+    }
+
+    .home-intro h1 {
+      font-size: 2rem;
+      margin: 0 0 0.25rem 0;
+    }
+
+    .home-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted-color);
+      margin: 0 0 1rem 0;
+    }
+
+    .home-links {
+      margin-top: 0.75rem;
+      font-size: 0.98rem;
     }
 
     /* Sections */
     section {
-      margin-top: 1.35rem;
+      margin-top: 1.5rem;
+    }
+
+    section:first-child {
+      margin-top: 0;
     }
 
     h2 {
@@ -82,12 +144,12 @@
       letter-spacing: 0.05em;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 2px;
-      margin: 0 0 0.65rem 0;
+      margin: 0 0 0.75rem 0;
     }
 
-    /* Entry macro equivalent */
+    /* Entries */
     .entry {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
     }
 
     .entry-row {
@@ -116,16 +178,16 @@
     }
 
     li {
-      margin-bottom: 0.18rem;
+      margin-bottom: 0.2rem;
     }
 
     .abstract {
-      margin: 0.25rem 0 0.35rem 0;
+      margin: 0.3rem 0 0.4rem 0;
       font-size: 0.96rem;
     }
 
     .skills-grid p {
-      margin: 0.22rem 0;
+      margin: 0.25rem 0;
     }
 
     /* References 3-column grid */
@@ -151,14 +213,20 @@
     /* Footer */
     footer {
       text-align: center;
-      margin-top: 2.5rem;
+      margin-top: 3rem;
       padding-top: 0.75rem;
+      border-top: 1px solid var(--light-border);
       font-size: 0.85rem;
       color: var(--muted-color);
     }
 
     /* Mobile responsiveness */
     @media (max-width: 640px) {
+      header.site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+      }
       .entry-row {
         flex-direction: column;
         gap: 0.1rem;
@@ -176,11 +244,15 @@
 
     /* Print styling */
     @media print {
-      body {
-        padding: 0;
-      }
-      .top-bar {
+      header.site-header,
+      footer {
         display: none;
+      }
+      .tab-panel {
+        display: none !important;
+      }
+      #cv {
+        display: block !important;
       }
       a {
         color: var(--text-color);
@@ -190,204 +262,433 @@
 </head>
 <body>
   <div class="container">
-    <!-- Uncomment the line below after uploading your compiled PDF as cv.pdf -->
-    <!-- <div class="top-bar"><a href="cv.pdf" target="_blank">Download PDF Version</a></div> -->
-
-    <header>
-      <h1>Arnie Karapetyan</h1>
-      <p>New York, NY</p>
-      <p>
-        <a href="https://linkedin.com/in/arnie-karapetyan/" target="_blank" rel="noopener">linkedin.com/in/arnie-karapetyan</a>
-        <span class="sep">&middot;</span>
-        <a href="https://github.com/Arnie-Karapetyan" target="_blank" rel="noopener">github.com/Arnie-Karapetyan</a>
-      </p>
+    <header class="site-header">
+      <div class="site-title">
+        <a href="#home" onclick="openTab('home'); return false;">Arnie Karapetyan</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <button data-tab="home" class="active" onclick="openTab('home')">Home</button>
+        <button data-tab="about" onclick="openTab('about')">About</button>
+        <button data-tab="research" onclick="openTab('research')">Research</button>
+        <button data-tab="cv" onclick="openTab('cv')">CV</button>
+      </nav>
     </header>
 
-    <section id="education">
-      <h2>Education</h2>
+    <main>
+      <!-- ==================== HOME TAB ==================== -->
+      <div id="home" class="tab-panel active">
+        <div class="home-intro">
+          <h1>Arnie Karapetyan</h1>
+          <p class="home-subtitle">B.A./M.A. in Economics, Minor in Mathematics &middot; CUNY Hunter College (2026) &middot; New York, NY</p>
+          <p>
+            Welcome to my academic website. I am an economics graduate from CUNY Hunter College with interests in
+            applied microeconometrics, causal inference, difference-in-differences with staggered treatment timing,
+            economic history, and labor and urban economics.
+          </p>
+          <p class="home-links">
+            <a href="https://linkedin.com/in/arnie-karapetyan/" target="_blank" rel="noopener">LinkedIn</a>
+            <span class="sep">&middot;</span>
+            <a href="https://github.com/Arnie-Karapetyan" target="_blank" rel="noopener">GitHub</a>
+            <span class="sep">&middot;</span>
+            <a href="#research" onclick="openTab('research'); return false;">Research</a>
+            <span class="sep">&middot;</span>
+            <a href="#cv" onclick="openTab('cv'); return false;">Full CV</a>
+          </p>
+        </div>
 
-      <div class="entry">
-        <div class="entry-row">
-          <span class="entry-title">CUNY Hunter College</span>
-          <span class="entry-right">New York, NY</span>
-        </div>
-        <div class="entry-row entry-sub">
-          <span>B.A./M.A. in Economics, Minor in Mathematics</span>
-          <span class="entry-right">2026</span>
-        </div>
-        <ul>
-          <li>Thesis: <em>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</em></li>
-          <li>Thesis advisor: Dr. Partha Deb</li>
-          <li>Cumulative GPA: 3.58/4.00</li>
-          <li>Selected graduate coursework: Microeconomic Theory, Macroeconomic Theory, Linear Econometric Analysis, Non-Linear Econometric Analysis, Policy and Program Evaluation, Behavioral Economics, Economic Development, Technique of Economic Analysis, Data Analysis and Research Methods, Advanced Probability Theory I</li>
-          <li>Mathematics coursework: Calculus I&ndash;III, Introduction to Mathematical Proof Writing, Advanced Probability Theory I</li>
-        </ul>
+        <section>
+          <h2>Research Interests</h2>
+          <p style="margin: 0;">
+            Applied microeconometrics and causal inference; difference-in-differences with staggered treatment timing;
+            economic history; labor and urban economics.
+          </p>
+        </section>
+
+        <section>
+          <h2>Featured Work</h2>
+          <div class="entry">
+            <div><strong>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</strong> (Thesis, 2026)</div>
+            <p class="abstract">
+              Using linked 1910&ndash;1940 Census data, I examine how the 1919 U.S. Prohibition of alcohol affected the
+              occupational and migratory outcomes of workers in the alcohol industry. Comparing workers in alcohol-related
+              employment in 1910 with similar workers in other industries, I find persistent declines in occupational income,
+              prestige, and migration likelihood.
+            </p>
+            <p style="margin: 0.25rem 0 0;">
+              <a href="https://github.com/Arnie-Karapetyan/Effects-of-the-End-of-an-Industry-Evidence-from-the-1919-U.S.-Prohibition-on-Alcohol" target="_blank" rel="noopener">Code and Data (GitHub)</a>
+              <span class="sep">&middot;</span>
+              <a href="#research" onclick="openTab('research'); return false;">More research &rarr;</a>
+            </p>
+          </div>
+        </section>
       </div>
 
-      <div class="entry">
-        <div class="entry-row">
-          <span class="entry-title">Queen Mary University of London</span>
-          <span class="entry-right">London, UK</span>
-        </div>
-        <div class="entry-row entry-sub">
-          <span>Study abroad</span>
-          <span class="entry-right">Spring 2023</span>
-        </div>
-        <ul>
-          <li>Coursework: Strategies and Games in Economics, Econometrics, International Trade</li>
-        </ul>
-      </div>
-    </section>
+      <!-- ==================== ABOUT TAB ==================== -->
+      <div id="about" class="tab-panel">
+        <section>
+          <h2>Education</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">CUNY Hunter College</span>
+              <span class="entry-right">New York, NY</span>
+            </div>
+            <div class="entry-row entry-sub">
+              <span>B.A./M.A. in Economics, Minor in Mathematics</span>
+              <span class="entry-right">2026</span>
+            </div>
+            <ul>
+              <li>Thesis: <em>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</em></li>
+              <li>Thesis advisor: Dr. Partha Deb</li>
+              <li>Cumulative GPA: 3.58/4.00</li>
+              <li>Selected graduate coursework: Microeconomic Theory, Macroeconomic Theory, Linear Econometric Analysis, Non-Linear Econometric Analysis, Policy and Program Evaluation, Behavioral Economics, Economic Development, Technique of Economic Analysis, Data Analysis and Research Methods, Advanced Probability Theory I</li>
+              <li>Mathematics coursework: Calculus I&ndash;III, Introduction to Mathematical Proof Writing, Advanced Probability Theory I</li>
+            </ul>
+          </div>
 
-    <section id="research-interests">
-      <h2>Research Interests</h2>
-      <p style="margin: 0.2rem 0;">
-        Applied microeconometrics and causal inference; difference-in-differences with staggered treatment timing; economic history; labor and urban economics.
-      </p>
-    </section>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Queen Mary University of London</span>
+              <span class="entry-right">London, UK</span>
+            </div>
+            <div class="entry-row entry-sub">
+              <span>Study abroad</span>
+              <span class="entry-right">Spring 2023</span>
+            </div>
+            <ul>
+              <li>Coursework: Strategies and Games in Economics, Econometrics, International Trade</li>
+            </ul>
+          </div>
+        </section>
 
-    <section id="research-experience">
-      <h2>Research Experience</h2>
-      <div class="entry">
-        <div class="entry-row">
-          <span class="entry-title">Research Assistant, CUNY Hunter College</span>
-          <span class="entry-right">Jun. 2024 &ndash; Sep. 2024</span>
-        </div>
-        <div class="entry-row entry-sub">
-          <span>Supervisor: Dr. Partha Deb</span>
-          <span class="entry-right">New York, NY</span>
-        </div>
-        <ul>
-          <li>Researched staggered difference-in-differences estimation methods, including the FLEX estimator.</li>
-          <li>Produced a replication dataset and Stata code for Dr. Deb's project.</li>
-          <li>Collaborated with other researchers to explore staggered estimation methods.</li>
-        </ul>
-      </div>
-    </section>
+        <section>
+          <h2>Teaching Experience</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Teaching Assistant, CUNY Hunter College</span>
+              <span class="entry-right">Sep. 2023 &ndash; May 2025</span>
+            </div>
+            <ul>
+              <li>Supported approximately 270 students across four courses: Introductory Microeconomics (Assoc. Prof. Ingmar Nyman), Behavioral Economics (Assoc. Prof. Karna Basu), Economic Statistics (Asst. Prof. Sangita Vyas), and Introductory Econometrics (Assoc. Prof. Jessica Van Parys).</li>
+              <li>Held office hours, explaining statistical and economic concepts and helping students use Stata.</li>
+              <li>Graded homework, projects, and exams, and proctored exams.</li>
+            </ul>
+          </div>
 
-    <section id="working-papers">
-      <h2>Working Papers</h2>
-      <div class="entry">
-        <div><strong>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</strong> (Thesis, 2026)</div>
-        <p class="abstract">
-          <em>Abstract:</em> Using linked 1910&ndash;1940 Census data, I examine how the 1919 U.S. Prohibition of alcohol affected the occupational and migratory outcomes of workers in the alcohol industry. Comparing workers in alcohol-related employment in 1910 with similar workers in other industries, I find persistent declines in occupational income, prestige, and migration likelihood.
-        </p>
-        <ul>
-          <li>Estimated the effect of Prohibition on the migration of alcohol-industry workers relative to workers in unaffected industries, using linked 1910&ndash;1940 U.S. Census data extracted from IPUMS and fixed-effects regression in Stata.</li>
-          <li>Constructed a binary migration indicator from the census county-of-residence variable.</li>
-          <li>Found persistent declines in occupational income, prestige, and migration likelihood, even after Prohibition's repeal.</li>
-          <li>Code and data: <a href="https://github.com/Arnie-Karapetyan/Effects-of-the-End-of-an-Industry-Evidence-from-the-1919-U.S.-Prohibition-on-Alcohol" target="_blank" rel="noopener">GitHub repository</a></li>
-        </ul>
-      </div>
-    </section>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Private Tutor, Varsity Tutors (remote)</span>
+              <span class="entry-right">Sep. 2026 &ndash; Present</span>
+            </div>
+            <ul>
+              <li>Tutor 10+ students in AP Microeconomics, Introductory Microeconomics, and college-level Economics.</li>
+              <li>Teach course topics, guiding students through economic reasoning and the underlying mathematics.</li>
+              <li>Write practice problems and prepare students for exams.</li>
+              <li>Maintain a 5.0-star rating on the platform.</li>
+            </ul>
+          </div>
+        </section>
 
-    <section id="research-projects">
-      <h2>Research Projects</h2>
+        <section>
+          <h2>Presentations and Awards</h2>
+          <ul>
+            <li>CUNY Undergraduate Research Conference, 2026. Poster presentation of thesis; received Outstanding Presentation Award.</li>
+            <li>CUNY Undergraduate Research Conference, 2025. Poster presentation of preliminary thesis results.</li>
+            <li>Dean's List, CUNY Hunter College: Fall 2021, Spring 2022, Fall 2022, Fall 2023.</li>
+          </ul>
+        </section>
 
-      <div class="entry">
-        <div><strong>Effects of Congestion Pricing on Traffic in London</strong> (Term paper, 2024)</div>
-        <ul>
-          <li>Estimated the effect of London's 2003 congestion charge on traffic volume using geo-coded count data, applying generalized linear and finite mixture models to separate effects by vehicle class.</li>
-          <li>Found reduced traffic volume for some vehicle categories and little to no effect on others.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div><strong>Re-Analysis of Card and Krueger (1994) Minimum Wage Study</strong> (Term paper, 2024)</div>
-        <ul>
-          <li>Re-analyzed the study using replication data, applying machine learning, coarsened exact matching, and doubly robust estimation to account for sample heterogeneity.</li>
-          <li>Replicated the original difference-in-differences design and found little to no effect on employment.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="teaching-experience">
-      <h2>Teaching Experience</h2>
-
-      <div class="entry">
-        <div class="entry-row">
-          <span class="entry-title">Teaching Assistant, CUNY Hunter College</span>
-          <span class="entry-right">Sep. 2023 &ndash; May 2025</span>
-        </div>
-        <ul>
-          <li>Supported approximately 270 students across four courses: Introductory Microeconomics (Assoc. Prof. Ingmar Nyman), Behavioral Economics (Assoc. Prof. Karna Basu), Economic Statistics (Asst. Prof. Sangita Vyas), and Introductory Econometrics (Assoc. Prof. Jessica Van Parys).</li>
-          <li>Held office hours, explaining statistical and economic concepts and helping students use Stata.</li>
-          <li>Graded homework, projects, and exams, and proctored exams.</li>
-        </ul>
+        <section>
+          <h2>Technical Skills and Languages</h2>
+          <div class="skills-grid">
+            <p><strong>Software:</strong> Stata, R, Python, LaTeX, Microsoft Office Suite, Google Workspace</p>
+            <p><strong>Methods:</strong> Difference-in-differences, fixed-effects regression, generalized linear models, finite mixture models, coarsened exact matching, doubly robust estimation, machine learning</p>
+            <p><strong>Data sources:</strong> IPUMS (U.S. Census microdata)</p>
+            <p><strong>Languages:</strong> English (native), Russian (fluent), Spanish (intermediate)</p>
+          </div>
+        </section>
       </div>
 
-      <div class="entry">
-        <div class="entry-row">
-          <span class="entry-title">Private Tutor, Varsity Tutors (remote)</span>
-          <span class="entry-right">Sep. 2026 &ndash; Present</span>
-        </div>
-        <ul>
-          <li>Tutor 10+ students in AP Microeconomics, Introductory Microeconomics, and college-level Economics.</li>
-          <li>Teach course topics, guiding students through economic reasoning and the underlying mathematics.</li>
-          <li>Write practice problems and prepare students for exams.</li>
-          <li>Maintain a 5.0-star rating on the platform.</li>
-        </ul>
-      </div>
-    </section>
+      <!-- ==================== RESEARCH TAB ==================== -->
+      <div id="research" class="tab-panel">
+        <section>
+          <h2>Working Papers</h2>
+          <div class="entry">
+            <div><strong>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</strong> (Thesis, 2026)</div>
+            <p class="abstract">
+              <em>Abstract:</em> Using linked 1910&ndash;1940 Census data, I examine how the 1919 U.S. Prohibition of alcohol affected the occupational and migratory outcomes of workers in the alcohol industry. Comparing workers in alcohol-related employment in 1910 with similar workers in other industries, I find persistent declines in occupational income, prestige, and migration likelihood.
+            </p>
+            <ul>
+              <li>Estimated the effect of Prohibition on the migration of alcohol-industry workers relative to workers in unaffected industries, using linked 1910&ndash;1940 U.S. Census data extracted from IPUMS and fixed-effects regression in Stata.</li>
+              <li>Constructed a binary migration indicator from the census county-of-residence variable.</li>
+              <li>Found persistent declines in occupational income, prestige, and migration likelihood, even after Prohibition's repeal.</li>
+              <li>Code and data: <a href="https://github.com/Arnie-Karapetyan/Effects-of-the-End-of-an-Industry-Evidence-from-the-1919-U.S.-Prohibition-on-Alcohol" target="_blank" rel="noopener">GitHub repository</a></li>
+            </ul>
+          </div>
+        </section>
 
-    <section id="presentations-awards">
-      <h2>Presentations and Awards</h2>
-      <ul>
-        <li>CUNY Undergraduate Research Conference, 2026. Poster presentation of thesis; received Outstanding Presentation Award.</li>
-        <li>CUNY Undergraduate Research Conference, 2025. Poster presentation of preliminary thesis results.</li>
-        <li>Dean's List, CUNY Hunter College: Fall 2021, Spring 2022, Fall 2022, Fall 2023.</li>
-      </ul>
-    </section>
+        <section>
+          <h2>Research Experience</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Research Assistant, CUNY Hunter College</span>
+              <span class="entry-right">Jun. 2024 &ndash; Sep. 2024</span>
+            </div>
+            <div class="entry-row entry-sub">
+              <span>Supervisor: Dr. Partha Deb</span>
+              <span class="entry-right">New York, NY</span>
+            </div>
+            <ul>
+              <li>Researched staggered difference-in-differences estimation methods, including the FLEX estimator.</li>
+              <li>Produced a replication dataset and Stata code for Dr. Deb's project.</li>
+              <li>Collaborated with other researchers to explore staggered estimation methods.</li>
+            </ul>
+          </div>
+        </section>
 
-    <section id="other-experience">
-      <h2>Other Professional Experience</h2>
-      <div class="entry">
-        <div class="entry-row">
-          <span class="entry-title">Operations Intern, Vornado Realty Trust</span>
-          <span class="entry-right">Jun. 2023 &ndash; Aug. 2023</span>
-        </div>
-        <ul>
-          <li>Reviewed tenant lease agreements to confirm each tenant's required resource allocations.</li>
-          <li>Verified allocations by checking lease terms against records in MRI Angus.</li>
-        </ul>
-      </div>
-    </section>
+        <section>
+          <h2>Research Projects</h2>
+          <div class="entry">
+            <div><strong>Effects of Congestion Pricing on Traffic in London</strong> (Term paper, 2024)</div>
+            <ul>
+              <li>Estimated the effect of London's 2003 congestion charge on traffic volume using geo-coded count data, applying generalized linear and finite mixture models to separate effects by vehicle class.</li>
+              <li>Found reduced traffic volume for some vehicle categories and little to no effect on others.</li>
+            </ul>
+          </div>
 
-    <section id="skills">
-      <h2>Technical Skills and Languages</h2>
-      <div class="skills-grid">
-        <p><strong>Software:</strong> Stata, R, Python, LaTeX, Microsoft Office Suite, Google Workspace</p>
-        <p><strong>Methods:</strong> Difference-in-differences, fixed-effects regression, generalized linear models, finite mixture models, coarsened exact matching, doubly robust estimation, machine learning</p>
-        <p><strong>Data sources:</strong> IPUMS (U.S. Census microdata)</p>
-        <p><strong>Languages:</strong> English (native), Russian (fluent), Spanish (intermediate)</p>
+          <div class="entry">
+            <div><strong>Re-Analysis of Card and Krueger (1994) Minimum Wage Study</strong> (Term paper, 2024)</div>
+            <ul>
+              <li>Re-analyzed the study using replication data, applying machine learning, coarsened exact matching, and doubly robust estimation to account for sample heterogeneity.</li>
+              <li>Replicated the original difference-in-differences design and found little to no effect on employment.</li>
+            </ul>
+          </div>
+        </section>
       </div>
-    </section>
 
-    <section id="references">
-      <h2>References</h2>
-      <div class="references-grid">
-        <div class="ref-card">
-          <strong>Partha Deb</strong><br>
-          Professor<br>
-          CUNY Hunter College
+      <!-- ==================== FULL CV TAB ==================== -->
+      <div id="cv" class="tab-panel">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <h1 style="font-size: 2rem; margin: 0 0 0.35rem 0;">Arnie Karapetyan</h1>
+          <p style="margin: 0.15rem 0;">New York, NY</p>
+          <p style="margin: 0.15rem 0;">
+            <a href="https://linkedin.com/in/arnie-karapetyan/" target="_blank" rel="noopener">linkedin.com/in/arnie-karapetyan</a>
+            <span class="sep">&middot;</span>
+            <a href="https://github.com/Arnie-Karapetyan" target="_blank" rel="noopener">github.com/Arnie-Karapetyan</a>
+          </p>
         </div>
-        <div class="ref-card">
-          <strong>Ingmar Nyman</strong><br>
-          Associate Professor<br>
-          CUNY Hunter College
-        </div>
-        <div class="ref-card">
-          <strong>Karna Basu</strong><br>
-          Associate Professor<br>
-          CUNY Hunter College
-        </div>
+
+        <section>
+          <h2>Education</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">CUNY Hunter College</span>
+              <span class="entry-right">New York, NY</span>
+            </div>
+            <div class="entry-row entry-sub">
+              <span>B.A./M.A. in Economics, Minor in Mathematics</span>
+              <span class="entry-right">2026</span>
+            </div>
+            <ul>
+              <li>Thesis: <em>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</em></li>
+              <li>Thesis advisor: Dr. Partha Deb</li>
+              <li>Cumulative GPA: 3.58/4.00</li>
+              <li>Selected graduate coursework: Microeconomic Theory, Macroeconomic Theory, Linear Econometric Analysis, Non-Linear Econometric Analysis, Policy and Program Evaluation, Behavioral Economics, Economic Development, Technique of Economic Analysis, Data Analysis and Research Methods, Advanced Probability Theory I</li>
+              <li>Mathematics coursework: Calculus I&ndash;III, Introduction to Mathematical Proof Writing, Advanced Probability Theory I</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Queen Mary University of London</span>
+              <span class="entry-right">London, UK</span>
+            </div>
+            <div class="entry-row entry-sub">
+              <span>Study abroad</span>
+              <span class="entry-right">Spring 2023</span>
+            </div>
+            <ul>
+              <li>Coursework: Strategies and Games in Economics, Econometrics, International Trade</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Research Interests</h2>
+          <p style="margin: 0.2rem 0;">
+            Applied microeconometrics and causal inference; difference-in-differences with staggered treatment timing; economic history; labor and urban economics.
+          </p>
+        </section>
+
+        <section>
+          <h2>Research Experience</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Research Assistant, CUNY Hunter College</span>
+              <span class="entry-right">Jun. 2024 &ndash; Sep. 2024</span>
+            </div>
+            <div class="entry-row entry-sub">
+              <span>Supervisor: Dr. Partha Deb</span>
+              <span class="entry-right">New York, NY</span>
+            </div>
+            <ul>
+              <li>Researched staggered difference-in-differences estimation methods, including the FLEX estimator.</li>
+              <li>Produced a replication dataset and Stata code for Dr. Deb's project.</li>
+              <li>Collaborated with other researchers to explore staggered estimation methods.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Working Papers</h2>
+          <div class="entry">
+            <div><strong>Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol</strong> (Thesis, 2026)</div>
+            <p class="abstract">
+              <em>Abstract:</em> Using linked 1910&ndash;1940 Census data, I examine how the 1919 U.S. Prohibition of alcohol affected the occupational and migratory outcomes of workers in the alcohol industry. Comparing workers in alcohol-related employment in 1910 with similar workers in other industries, I find persistent declines in occupational income, prestige, and migration likelihood.
+            </p>
+            <ul>
+              <li>Estimated the effect of Prohibition on the migration of alcohol-industry workers relative to workers in unaffected industries, using linked 1910&ndash;1940 U.S. Census data extracted from IPUMS and fixed-effects regression in Stata.</li>
+              <li>Constructed a binary migration indicator from the census county-of-residence variable.</li>
+              <li>Found persistent declines in occupational income, prestige, and migration likelihood, even after Prohibition's repeal.</li>
+              <li>Code and data: <a href="https://github.com/Arnie-Karapetyan/Effects-of-the-End-of-an-Industry-Evidence-from-the-1919-U.S.-Prohibition-on-Alcohol" target="_blank" rel="noopener">GitHub repository</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Research Projects</h2>
+          <div class="entry">
+            <div><strong>Effects of Congestion Pricing on Traffic in London</strong> (Term paper, 2024)</div>
+            <ul>
+              <li>Estimated the effect of London's 2003 congestion charge on traffic volume using geo-coded count data, applying generalized linear and finite mixture models to separate effects by vehicle class.</li>
+              <li>Found reduced traffic volume for some vehicle categories and little to no effect on others.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div><strong>Re-Analysis of Card and Krueger (1994) Minimum Wage Study</strong> (Term paper, 2024)</div>
+            <ul>
+              <li>Re-analyzed the study using replication data, applying machine learning, coarsened exact matching, and doubly robust estimation to account for sample heterogeneity.</li>
+              <li>Replicated the original difference-in-differences design and found little to no effect on employment.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Teaching Experience</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Teaching Assistant, CUNY Hunter College</span>
+              <span class="entry-right">Sep. 2023 &ndash; May 2025</span>
+            </div>
+            <ul>
+              <li>Supported approximately 270 students across four courses: Introductory Microeconomics (Assoc. Prof. Ingmar Nyman), Behavioral Economics (Assoc. Prof. Karna Basu), Economic Statistics (Asst. Prof. Sangita Vyas), and Introductory Econometrics (Assoc. Prof. Jessica Van Parys).</li>
+              <li>Held office hours, explaining statistical and economic concepts and helping students use Stata.</li>
+              <li>Graded homework, projects, and exams, and proctored exams.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Private Tutor, Varsity Tutors (remote)</span>
+              <span class="entry-right">Sep. 2026 &ndash; Present</span>
+            </div>
+            <ul>
+              <li>Tutor 10+ students in AP Microeconomics, Introductory Microeconomics, and college-level Economics.</li>
+              <li>Teach course topics, guiding students through economic reasoning and the underlying mathematics.</li>
+              <li>Write practice problems and prepare students for exams.</li>
+              <li>Maintain a 5.0-star rating on the platform.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Presentations and Awards</h2>
+          <ul>
+            <li>CUNY Undergraduate Research Conference, 2026. Poster presentation of thesis; received Outstanding Presentation Award.</li>
+            <li>CUNY Undergraduate Research Conference, 2025. Poster presentation of preliminary thesis results.</li>
+            <li>Dean's List, CUNY Hunter College: Fall 2021, Spring 2022, Fall 2022, Fall 2023.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Other Professional Experience</h2>
+          <div class="entry">
+            <div class="entry-row">
+              <span class="entry-title">Operations Intern, Vornado Realty Trust</span>
+              <span class="entry-right">Jun. 2023 &ndash; Aug. 2023</span>
+            </div>
+            <ul>
+              <li>Reviewed tenant lease agreements to confirm each tenant's required resource allocations.</li>
+              <li>Verified allocations by checking lease terms against records in MRI Angus.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Technical Skills and Languages</h2>
+          <div class="skills-grid">
+            <p><strong>Software:</strong> Stata, R, Python, LaTeX, Microsoft Office Suite, Google Workspace</p>
+            <p><strong>Methods:</strong> Difference-in-differences, fixed-effects regression, generalized linear models, finite mixture models, coarsened exact matching, doubly robust estimation, machine learning</p>
+            <p><strong>Data sources:</strong> IPUMS (U.S. Census microdata)</p>
+            <p><strong>Languages:</strong> English (native), Russian (fluent), Spanish (intermediate)</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>References</h2>
+          <div class="references-grid">
+            <div class="ref-card">
+              <strong>Partha Deb</strong><br>
+              Professor<br>
+              CUNY Hunter College
+            </div>
+            <div class="ref-card">
+              <strong>Ingmar Nyman</strong><br>
+              Associate Professor<br>
+              CUNY Hunter College
+            </div>
+            <div class="ref-card">
+              <strong>Karna Basu</strong><br>
+              Associate Professor<br>
+              CUNY Hunter College
+            </div>
+          </div>
+          <p class="ref-note">Contact information available upon request.</p>
+        </section>
       </div>
-      <p class="ref-note">Contact information available upon request.</p>
-    </section>
+    </main>
 
     <footer>
-      Arnie Karapetyan &middot; Curriculum Vitae
+      Arnie Karapetyan &middot; CUNY Hunter College
     </footer>
   </div>
+
+  <script>
+    function openTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      document.querySelectorAll('nav.site-nav button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetPanel = document.getElementById(tabName);
+      const targetBtn = document.querySelector(`nav.site-nav button[data-tab="${tabName}"]`);
+
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      history.replaceState(null, null, '#' + tabName);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Load tab from URL hash if present (e.g. #research or #cv)
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(hash)) {
+        openTab(hash);
+      }
+    });
+  </script>
 </body>
 </html>

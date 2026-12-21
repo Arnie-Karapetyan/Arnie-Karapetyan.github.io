@@ -47,23 +47,28 @@
       flex-direction: column;
     }
 
-    /* Top Navigation */
+    /* Top Header: Nav (left), Name (center), Headshot (right) */
     header {
-      padding: 2rem 0 1.25rem;
+      display: grid;
+      grid-template-columns: 120px 1fr 120px;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 2rem 0 1.5rem;
       border-bottom: 1px solid var(--border-color);
-      text-align: center;
     }
 
     nav.site-nav {
-      display: inline-flex;
-      gap: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
     }
 
     nav.site-nav button,
     footer nav button {
       background: none;
       border: none;
-      padding: 0 0 4px 0;
+      padding: 0 0 2px 0;
       font-family: inherit;
       font-size: 1rem;
       color: var(--muted-color);
@@ -82,9 +87,38 @@
       border-bottom-color: var(--text-color);
     }
 
+    .header-identity {
+      text-align: center;
+    }
+
+    .header-identity h1 {
+      font-size: 2.25rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.25rem 0;
+      line-height: 1.15;
+    }
+
+    .header-identity .subtitle {
+      font-size: 0.96rem;
+      color: var(--muted-color);
+      margin: 0;
+    }
+
+    .profile-photo {
+      width: 115px;
+      height: 115px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 4px;
+      display: block;
+      justify-self: end;
+      background-color: #ebe6dc;
+    }
+
     main {
       flex: 1;
-      padding: 2.5rem 0 3rem;
+      padding: 2.25rem 0 3rem;
     }
 
     a {
@@ -101,36 +135,6 @@
       color: var(--muted-color);
     }
 
-    /* Shared Profile Header (visible on Home, About, Research) */
-    .profile-header {
-      text-align: center;
-      padding: 0.5rem 0 2rem;
-    }
-
-    .profile-header h1 {
-      font-size: 2.4rem;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      margin: 0 0 0.35rem 0;
-    }
-
-    .profile-header .subtitle {
-      font-size: 1.05rem;
-      color: var(--muted-color);
-      margin: 0 0 1.75rem 0;
-    }
-
-    .profile-photo {
-      width: 240px;
-      height: 240px;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 4px;
-      margin: 0 auto;
-      display: block;
-      background-color: #f4f4f4;
-    }
-
     /* Tab Panels */
     .tab-panel {
       display: none;
@@ -143,13 +147,13 @@
     /* ==================== HOME ==================== */
     .home-hero {
       text-align: center;
-      padding: 0 0 1rem;
+      padding: 1.5rem 0 2rem;
     }
 
     .home-bio {
       max-width: 600px;
       margin: 0 auto 1.5rem;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: var(--text-color);
     }
 
@@ -286,6 +290,26 @@
     }
 
     @media (max-width: 640px) {
+      header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1rem;
+      }
+      nav.site-nav {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.5rem;
+        order: 3;
+      }
+      .profile-photo {
+        justify-self: center;
+        order: 1;
+        width: 100px;
+        height: 100px;
+      }
+      .header-identity {
+        order: 2;
+      }
       .entry-row {
         flex-direction: column;
         gap: 0.1rem;
@@ -307,20 +331,20 @@
         <button data-tab="about" onclick="openTab('about')">About</button>
         <button data-tab="research" onclick="openTab('research')">Research</button>
       </nav>
-    </header>
 
-    <main>
-      <!-- Shared Header (visible on all tabs) -->
-      <div class="profile-header">
+      <div class="header-identity">
         <h1>Arnie Karapetyan</h1>
         <p class="subtitle">
           Economics &middot;
           <a href="https://hunter.cuny.edu/artsci/economics/" target="_blank" rel="noopener">CUNY Hunter College</a>
           &middot; New York, NY
         </p>
-        <img src="Headshot_jan_26.jpg" alt="Arnie Karapetyan" class="profile-photo">
       </div>
 
+      <img src="Headshot_jan_26.jpg" alt="Arnie Karapetyan" class="profile-photo">
+    </header>
+
+    <main>
       <!-- ==================== HOME TAB ==================== -->
       <div id="home" class="tab-panel active">
         <div class="home-hero">
